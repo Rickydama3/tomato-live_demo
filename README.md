@@ -12,6 +12,10 @@ npm start
 curl http://localhost:3000/health
 ```
 
+## Vercel demo page
+
+The repository includes a static project page for Vercel. `vercel.json` publishes only the `public/` directory, so Vercel serves the demo page instead of trying to run the long-lived API server as a serverless function. Deploy the API separately on Render or Railway, then set `CORS_ORIGINS` on the API service to the exact Vercel origin (for example, `https://tomato-livedemo.vercel.app`). On the demo page, enter the HTTPS API base URL to check `/health`; that URL is saved only in the visitor's browser. The demo page does not proxy API calls or expose authenticated order operations.
+
 `npm test` runs the fast in-memory API smoke test. `npm run test:auth` verifies Auth0-style RS256/JWKS tokens against a local test issuer. `npm run test:stripe` exercises hosted Checkout, webhook replay safety, idempotent and pending refunds, pickup blocking, and dispute review against a local mock API. `npm run test:db` runs PostgreSQL integration checks for duplicate requests, concurrent claims, cross-instance SSE and rate limits, and restart persistence; it requires a migrated test database and `DATABASE_URL`.
 
 ## Evaluation bootstrap
