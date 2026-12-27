@@ -1,0 +1,10 @@
+{
+  "name": "tomato-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Order dispatch and live tracking backend",
+  "type": "module",
+  "scripts": { "start": "node src/server.js", "dev": "node --watch src/server.js", "test": "node scripts/smoke.js", "test:db": "node scripts/db-smoke.js", "test:auth": "node scripts/auth-smoke.js", "test:stripe": "node scripts/stripe-smoke.js", "db:migrate": "node scripts/migrate.js" },
+  "dependencies": { "jose": "^6.1.0", "pg": "^8.16.3", "stripe": "^18.5.0" },
+  "engines": { "node": ">=20" }
+}
